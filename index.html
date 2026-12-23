@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小猴笔记自测 · 拍照识题 AI 学伴</title>
+<link rel="icon" href="assets/monkey.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <img src="assets/monkey.png" alt="小猴学伴">
+    <div>
+      <h1>小猴<em>笔记自测</em></h1>
+      <p>拍照识笔记 → 智能出题 → 答错看原文与图片高亮 · 小猴学伴只依据知识库和笔记回答，绝不乱猜</p>
+    </div>
+  </header>
+
+  <div class="tipbar" id="fileTip">
+    当前是直接双击打开的（file://）。拍照识别需要本地服务：请双击项目里的
+    <b>启动工具.bat</b>（或运行 node server.js），浏览器会自动打开完整功能页面。
+    其余功能（出题、判分、小猴对话）当前仍可使用。
+  </div>
+
+  <div class="notes-zone">
+    <img src="assets/monkey.png" id="peekMonkey" class="peek-monkey" alt="小猴学伴" title="点我和小猴对话">
+    <span class="peek-label" id="peekLabel">点我提问</span>
+    <section class="card notes-card">
+      <h2><span class="stepnum">1</span>笔记输入 · 支持拍照 AI 识别</h2>
+    <div class="btnrow" style="margin-top:0">
+      <button id="cameraBtn">拍照识别</button>
+      <button id="uploadBtn">上传笔记图片</button>
+      <button id="sampleBtn">载入示例笔记</button>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+    </div>
+    <div id="photoPanel" style="display:none">
+      <div class="photo-wrap">
+        <img id="photoImg" alt="笔记照片">
+        <div id="photoOverlay"></div>
+      </div>
+      <div class="ocrstatus" id="ocrStatus"></div>
+    </div>
+    <textarea id="notes" placeholder="粘贴课程笔记，或用上方按钮拍照 / 上传图片自动识别文字（识别后可手动修改）。例如：TCP 首部固定部分长度为 20 字节。UDP 首部长度为 8 字节。……"></textarea>
+    <div class="btnrow">
+      <button class="primary" id="genBtn">生成两道题</button>
+      <button id="demoBtn">演示：笔记没提到的问题</button>
+    </div>
+    <div class="msg" id="notesMsg"></div>
+    </section>
+  </div>
+
+  <section class="card" id="quizCard" style="display:none">
+    <h2><span class="stepnum">2</span>自测 · 答错显示原文依据与图片高亮</h2>
+    <div id="questions"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="stepnum">3</span>向笔记提问 · 未提及的问题会被拒答</h2>
+    <div class="askrow">
+      <input id="askInput" placeholder="例如：UDP 首部长度是多少？">
+      <button class="primary" id="askBtn">提问</button>
+    </div>
+    <div id="askResult"></div>
+  </section>
+
+  <footer>
+    知识库覆盖小学 / 初中 / 高中 / 大学各科目，条目附公开资源链接（维基百科等）。<br>
+    所有识别与离线问答均在本机完成，笔记不上传；配置大模型后对话内容才会发送到所填接口。
+  </footer>
+</div>
+
+<!-- 摄像头弹窗 -->
+<div id="camModal">
+  <video id="camVideo" autoplay playsinline muted></video>
+  <div class="btnrow">
+    <button class="primary" id="camShot">拍摄并识别</button>
+    <button id="camCancel">取消</button>
+  </div>
+</div>
+
+<!-- 小猴子 IP 形象 -->
+<span class="fablabel" id="fabLabel">点我提问</span>
+<button id="monkeyFab" title="和小猴学伴聊聊"><img src="assets/monkey.png" alt="小猴学伴"></button>
+
+<!-- 对话抽屉 -->
+<aside id="chatPanel">
+  <div class="chathead">
+    <img src="assets/monkey.png" alt="小猴学伴">
+    <div class="t"><b>小猴学伴</b><span id="chatMode">离线知识库模式</span></div>
+    <button id="chatSettingsBtn" title="大模型设置">设置</button>
+    <button id="chatClose" title="收起">收起</button>
+  </div>
+  <div id="chatSettings">
+    <b>可选：接入大模型（OpenAI 兼容接口）</b>
+    <label>接口地址 Base URL</label>
+    <input id="cfgBase" placeholder="https://open.bigmodel.cn/api/paas/v4">
+    <label>模型名</label>
+    <input id="cfgModel" placeholder="glm-4-flash">
+    <label>API Key</label>
+    <input id="cfgKey" type="password" placeholder="不填则使用免费离线模式">
+    <div class="btnrow">
+      <button class="primary" id="cfgSave">保存</button>
+      <button id="cfgClear">清除配置</button>
+    </div>
+    <div class="hint">不填 Key 一切功能照常免费使用。填 Key 后小猴对话升级为真实大模型，但仍被限定只依据知识库与笔记回答。Key 仅保存在本机浏览器。</div>
+  </div>
+  <div id="chatMsgs"></div>
+  <div class="chatinput">
+    <input id="chatInput" placeholder="问我知识类问题，如：光合作用在哪里进行？">
+    <button class="primary" id="chatSend">发送</button>
+  </div>
+</aside>
+
+<script src="vendor/tesseract.min.js"></script>
+<script src="quiz.js"></script>
+<script src="kb.js"></script>
+<script src="agent.js"></script>
+<script src="ocr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
