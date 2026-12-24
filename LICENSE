@@ -1,19 +1,21 @@
-版权所有 © 2026 Giayi。保留所有权利。
+MIT License
 
-本仓库为项目展示仓库，仅包含项目介绍、界面截图与架构示意，不包含核心源代码。
-核心源代码存放于私有仓库，未对外公开。
+Copyright (c) 2026 Giayi
 
-未经许可，不得复制、转载、分发本仓库中的文档与截图，不得将本项目界面与文案用于商业用途。
-如需获取源码、合作或评审，请通过 GitHub 联系作者（@Giayi）。
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
----
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-Copyright © 2026 Giayi. All rights reserved.
-
-This is a showcase repository containing only project documentation, screenshots
-and architecture diagrams. The core source code is kept in a private repository
-and is not publicly available.
-
-No part of the documentation or screenshots may be reproduced, distributed or
-used commercially without permission. Contact the author via GitHub (@Giayi)
-for source access, collaboration or review.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
